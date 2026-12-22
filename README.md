@@ -11,9 +11,9 @@
 | 3 - Delay predictor | `phase3_classifier.ipynb` | Data version A (generated from my ID), fixed 360/120/120 split |
 
 Commit links:
-- Phase 1 final commit:https://github.com/m09225030-blip/cs453-ai-project/commit/e9bc1ea138a5a3538ec31bc924f3d6cdf593e808
-- Phase 2 final commit: [paste URL]
-- Phase 3 final commit: [paste URL]
+- Phase 1 final commit: https://github.com/m09225030-blip/cs453-ai-project/commit/e9bc1ea138a5a3538ec31bc924f3d6cdf593e808
+- Phase 2 final commit: https://github.com/m09225030-blip/cs453-ai-project/commit/05a1fb0f97c5e88b155669b05a873657fb94486a
+- Phase 3 final commit: https://github.com/m09225030-blip/cs453-ai-project/commit/05a1fb0f97c5e88b155669b05a873657fb94486a
 
 ## What each notebook does
 
