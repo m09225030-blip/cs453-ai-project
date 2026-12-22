@@ -1,58 +1,47 @@
-CS453 - Individual AI Project: After-Hours Cleaning Robot
+# CS453 - Individual AI Project: After-Hours Cleaning Robot
 
-Name: إنتصار محمد معيتيق
-Student ID: 09225030
-Project: After-Hours Cleaning Robot
-Variant: 1
-Closed road: B – E
-Target room: F
-Route to clean: S → A → C → F (3 moves)
+**Name:** إنتصار محمد معيتيق
+**Student ID:** 09225030
+**Project:** After-Hours Cleaning Robot
 
-What this project does
+| Phase | Notebook | Data / variant |
+|---|---|---|
+| 1 - Search agent | `project.ipynb` | Variant 1, closed road ('B', 'E'), room to clean: F |
+| 2 - Prepare mission data | `phase2_data.ipynb` | Supplied 100-mission synthetic data, fixed 70/15/15 split |
+| 3 - Delay predictor | `phase3_classifier.ipynb` | Data version A (generated from my ID), fixed 360/120/120 split |
 
-A cleaning robot starts at location S on a small campus map containing 8 locations. One road is closed according to the student's assigned variant. The robot must reach its assigned target room F and clean it.
+Commit links:
+- Phase 1 final commit: [paste URL]
+- Phase 2 final commit: [paste URL]
+- Phase 3 final commit: [paste URL]
 
-The project models the task using PEAS, state representation, actions, transitions, and costs. It then simulates the robot's mission using two search algorithms:
+## What each notebook does
 
-- BFS (Breadth-First Search): An uninformed search algorithm that finds a route with the fewest moves.
-- A Search:* An informed search algorithm that uses a heuristic to guide the search toward the goal.
+- **Phase 1 (`project.ipynb`)**: PEAS, state representation, a simulator for the cleaning robot, BFS and A* to find the shortest route to the assigned room, then the `clean` action.
+- **Phase 2 (`phase2_data.ipynb`)**: defines the prediction task (will a cleaning mission be delayed?), inspects the training records, prepares a copy of the data (removes the exact duplicate, normalizes `busy_period`, turns impossible values into missing values), runs the supplied fixed split and draws one training-only chart.
+- **Phase 3 (`phase3_classifier.ipynb`)**: reuses my Phase 2 preparation function, builds a constant-"no" baseline, a depth-1 decision tree and a K=5 KNN, compares four candidates on validation (Tree depth=1, Tree depth=3, KNN K=1, KNN K=5), picks the best by validation accuracy, and tries three cleaning missions I designed plus one single-input experiment. The reserved test rows are never used.
 
-Both algorithms find a route with the same minimum number of moves on the assigned map.
+## Files
 
-The simulator executes the route, performs the cleaning action, and verifies that the task is complete.
+- `project.ipynb`, `phase2_data.ipynb`, `phase3_classifier.ipynb` - the notebooks, saved with their outputs.
+- `README.md` - this file.
 
-Files
+## Dependencies
 
-- "project.ipynb" – The complete notebook containing the project implementation and explanations.
-- "README.md" – Project description and instructions.
+Python 3 with pandas, NumPy, matplotlib and scikit-learn (all already installed in Google Colab). No GPU, API key or extra installation.
 
-Dependencies
+## How to run (Google Colab)
 
-Python 3 and its standard library only:
+1. Open the notebook in Colab (File > Open notebook > GitHub, choose my repository).
+2. `project.ipynb` and `phase3_classifier.ipynb` already contain my ID `09225030` in the cell that says `STUDENT_ID`. `phase2_data.ipynb` does not need an ID.
+3. Choose **Runtime > Restart session and run all**.
+4. Check the outputs:
+   - Phase 1: BFS and A* print the route `S -> A -> C -> F` and `Task complete: True`.
+   - Phase 2: 100 prepared missions, split 70/15/15 with no ID overlap, and the training chart (no 34, yes 36).
+   - Phase 3: "Your generated data version: A", the comparison table, the selected predictor (Tree depth=1) and the mission predictions. No cell prints "PENDING".
 
-- copy
-- collections
-- heapq
-- platform
+Phase 2 and Phase 3 read the supplied CSV files from the instructor's public starter repository or use the copies embedded in the notebook, so no uploads are needed.
 
-No additional installations, GPU, API keys, or physical robot are required.
+## Sources and AI assistance
 
-How to run
-
-1. Open "project.ipynb" in Google Colab.
-2. Check that "STUDENT_ID" is set to ""09225030"", preserving the leading zero.
-3. Select Runtime → Restart session and run all.
-4. Check the BFS and A* outputs.
-5. Verify that the robot reaches room F, performs the cleaning action, and displays "Task complete: True".
-
-Sources and AI assistance
-
-The reference graph, variant helper, and heuristic tables are provided by the CS453 two-week project workbook.
-
-AI assistance was used to help draft explanations and develop parts of the implementation. The code was reviewed and tested using the provided edge cases, including start equals goal, unreachable goals, invalid locations, and illegal or repeated cleaning actions.
-
-The BFS and A* implementations were checked by comparing their minimum route costs and verifying the heuristic's admissibility and consistency on the assigned map.
-
-Colab link
-
-https://colab.research.google.com/github/m09225030-blip/-/blob/master/project.ipynb
+Maps, variant helper, heuristic tables, data files, split helpers and notebook set-up cells are supplied by the CS453 course starter and used as provided. The simulator, BFS, A*, `prepare_data`, the classifier pipelines, comparison loop and mission experiments were written for this project. I used an AI assistant (Claude) to help write and explain parts of the work and I checked it by running every notebook from a fresh start and testing the edge cases; details are in the last section of each notebook.
