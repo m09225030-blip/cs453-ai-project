@@ -44,4 +44,4 @@ Phase 2 and Phase 3 read the supplied CSV files from the instructor's public sta
 
 ## Sources and AI assistance
 
-Maps, variant helper, heuristic tables, data files, split helpers and notebook set-up cells are supplied by the CS453 course starter and used as provided. The simulator, BFS, A*, `prepare_data`, the classifier pipelines, comparison loop and mission experiments were written for this project. I used an AI assistant (Claude) to help write and explain parts of the work and I checked it by running every notebook from a fresh start and testing the edge cases; details are in the last section of each notebook.
+Maps, variant helper, heuristic tables, data files, split helpers and notebook set-up cells are supplied by the CS453 course starter and used as provided. The simulator, BFS, A*, `prepare_data`, the classifier pipelines, comparison loop and mission experiments were written for this project. I used an AI assistant to help explain parts of the work and I checked it by running every notebook from a fresh start and testing the edge cases; details are in the last section of each notebook.
